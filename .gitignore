@@ -1,0 +1,65 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── 環境変数（認証情報）は絶対にコミットしない ─────────────────────────
+# ルートの .env と apps/sales_report_app/crossmall_download/.env の両方を対象にする。
+.env*
+**/.env
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# ── SQLite（実売上データが入る）はコミットしない ───────────────────────
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/tmp/
+
+# ※ /data/migrations/（スキーマ+架空デモシード）と /data/samples/（架空の練習CSV）は追跡する
+
+# ── Crossmall DL の実行時生成物（実データ CSV・ログ・デバッグPNG） ────────
+/apps/**/output/
+/apps/**/output_products/
+/apps/**/logs/
+/apps/**/debug*.png
+
+# 手動CSV置き場: 実CSVは無視・フォルダだけ追跡
+/apps/sales_report_app/import/*
+!/apps/sales_report_app/import/.gitkeep
+
+# ログ
+/logs/
+*.log
+
+# Claude Code ローカル設定（権限等）はコミットしない
+/.claude/settings.json
+/.claude/settings.local.json

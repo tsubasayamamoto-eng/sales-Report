@@ -1,0 +1,433 @@
+/* sales_report_app（売上レポート）— .sales-report-app スコープ。旧 style.css を踏襲した実用版。 */
+.sales-report-app {
+  background: #f4f6f9;
+  color: #1a1a2e;
+  min-height: 100%;
+  font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+.sales-report-app * {
+  box-sizing: border-box;
+}
+.sales-report-app .view {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.sales-report-app .nav-tabs {
+  background: #fff;
+  border-bottom: 1px solid #dce1e7;
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+.sales-report-app .nav-tab {
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.sales-report-app .nav-tab:hover:not(.active) {
+  color: #232f3e;
+}
+.sales-report-app .nav-tab.active {
+  color: #ff9900;
+  border-bottom-color: #ff9900;
+}
+@media (max-width: 768px) {
+  .sales-report-app .nav-tabs {
+    padding: 0 12px;
+    overflow-x: auto;
+  }
+}
+.sales-report-app h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #232f3e;
+}
+.sales-report-app .targets-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #232f3e;
+}
+.sales-report-app .toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sales-report-app .card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  margin-bottom: 18px;
+}
+.sales-report-app .card h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.sales-report-app select,
+.sales-report-app input {
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+}
+.sales-report-app .btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #1a1a2e;
+}
+.sales-report-app .btn.active {
+  background: #146eb4;
+  color: #fff;
+  border-color: #146eb4;
+}
+.sales-report-app .btn-primary,
+.sales-report-app .mode-btn.active {
+  background: #232f3e;
+  color: #fff;
+  border-color: #232f3e;
+}
+.sales-report-app .muted {
+  color: #718096;
+  font-size: 12px;
+}
+
+.sales-report-app table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.sales-report-app th,
+.sales-report-app td {
+  padding: 7px 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sales-report-app th {
+  background: #f7fafc;
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 12px;
+  text-align: right;
+  cursor: default;
+}
+.sales-report-app th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.sales-report-app th:first-child,
+.sales-report-app td:first-child,
+.sales-report-app th.left,
+.sales-report-app td.left {
+  text-align: left;
+}
+.sales-report-app td {
+  text-align: right;
+  border-bottom: 1px solid #f0f0f0;
+}
+.sales-report-app tbody tr:hover td {
+  background: #f7fafc;
+}
+.sales-report-app tr.total td {
+  background: #f1f5f9;
+  font-weight: 700;
+  border-top: 2px solid #cbd5e0;
+  border-bottom: none;
+}
+.sales-report-app tbody tr.total:hover td {
+  background: #f1f5f9;
+}
+.sales-report-app .link {
+  color: #146eb4;
+  cursor: pointer;
+}
+.sales-report-app .link:hover {
+  text-decoration: underline;
+}
+.sales-report-app .table-wrap {
+  overflow-x: auto;
+}
+
+/* 目標カード */
+.sales-report-app .target-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.sales-report-app .target-card {
+  background: #fafbfc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sales-report-app .target-card .mall {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.sales-report-app .bar-track {
+  height: 8px;
+  background: #edf2f7;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0;
+}
+.sales-report-app .bar-fill {
+  height: 100%;
+  background: #146eb4;
+}
+.sales-report-app .bar-fill.achieved {
+  background: #2d7a3e;
+}
+.sales-report-app .bar-fill.near {
+  background: #dd9b1f;
+}
+/* 目標カード詳細（旧 renderDashboardTargets 相当） */
+.sales-report-app .target-card-total {
+  background: #f1f5f9;
+  border-color: #cbd5e0;
+}
+.sales-report-app .target-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.sales-report-app .target-mall-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.sales-report-app .target-mall-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #232f3e;
+}
+.sales-report-app .target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+.sales-report-app .target-key {
+  color: #718096;
+}
+.sales-report-app .target-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.sales-report-app .target-yen {
+  color: #4a5568;
+  font-size: 0.78rem;
+}
+.sales-report-app .target-input {
+  width: 100px;
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  text-align: right;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  background: #fff;
+}
+.sales-report-app .target-input:focus {
+  outline: none;
+  border-color: #ff9900;
+  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.15);
+}
+.sales-report-app .target-actual {
+  font-weight: 600;
+  color: #1a202c;
+  font-size: 0.85rem;
+}
+.sales-report-app .target-bar-wrap {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sales-report-app .target-bar {
+  height: 100%;
+  transition: width 0.25s ease;
+  border-radius: 3px;
+}
+.sales-report-app .target-rate {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: right;
+}
+.sales-report-app .target-rate.rate-achieved {
+  color: #2f855a;
+}
+.sales-report-app .target-rate.rate-near {
+  color: #d69e2e;
+}
+.sales-report-app .target-rate.rate-low {
+  color: #c53030;
+}
+.sales-report-app .target-rate.rate-none {
+  color: #a0aec0;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .sales-report-app .target-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .sales-report-app .target-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 月報チャート（DOM 棒グラフ） */
+.sales-report-app .bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 200px;
+  border-bottom: 1px solid #cbd5e0;
+  padding-top: 10px;
+}
+.sales-report-app .bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.sales-report-app .bar-stack {
+  width: 60%;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+}
+.sales-report-app .bar-label {
+  font-size: 11px;
+  color: #718096;
+  margin-top: 4px;
+}
+
+/* SVG 折れ線 */
+.sales-report-app .line-chart {
+  width: 100%;
+  height: 220px;
+}
+.sales-report-app .summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sales-report-app .summary-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.sales-report-app .summary-card .v {
+  font-size: 20px;
+  font-weight: 700;
+}
+.sales-report-app .summary-card .l {
+  font-size: 11px;
+  color: #718096;
+  margin-top: 4px;
+}
+.sales-report-app .neg {
+  color: #e53e3e;
+}
+.sales-report-app .empty {
+  padding: 30px;
+  text-align: center;
+  color: #a0aec0;
+}
+
+/* 商品別売上 区分切替タブ（旧 items-tab-bar / items-tab-btn） */
+.sales-report-app .items-tab-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.sales-report-app .items-tab-btn {
+  padding: 8px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #718096;
+  cursor: pointer;
+}
+.sales-report-app .items-tab-btn:hover {
+  color: #232f3e;
+}
+.sales-report-app .items-tab-btn.active {
+  color: #232f3e;
+  border-bottom-color: #232f3e;
+}
+
+/* ダッシュボード ピボット直置き（旧 pivot-wrap） */
+.sales-report-app .pivot-wrap {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 0;
+}
+
+/* 月次レポート 年度セレクタ（旧 year-select） */
+.sales-report-app .year-select {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* 商品別売上 商品コードメタ（旧 product-meta） */
+.sales-report-app .product-code-meta {
+  margin-left: 12px;
+  color: #718096;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* 件数/集計バッジ（旧 .count-badge：グレーのピル） */
+.sales-report-app .count-badge {
+  background: #e2e8f0;
+  color: #555;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
